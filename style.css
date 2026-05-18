@@ -1,7 +1,30 @@
 body {
-  margin: 0px;
+  margin: 0;
+  font-family: Arial, sans-serif;
 }
 
+/* Center everything a bit nicer */
+#controls,
+#status {
+  width: 600px;
+  margin: 10px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#controls select,
+#controls button {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+#status span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Game grid */
 #game_grid {
   border: 2px tomato solid;
   width: 600px;
@@ -9,34 +32,67 @@ body {
   margin: auto;
   display: flex;
   flex-wrap: wrap;
+  position: relative;
 }
 
-
+/* Card */
 .card {
-  width: 33.3%;
+  width: 33.3%; /* auto adjusts for difficulty */
   position: relative;
   transition: transform 1s;
-  perspective: 1000px;
   transform-style: preserve-3d;
+  perspective: 1000px; /* 3D rotation */
 }
 
+/* Flip on hover */
+.card:hover {
+  transform: rotateY(180deg);
+}
 
+/* Images */
 img {
-  width: 100%
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
+/* Front/back faces */
 .front_face,
 .back_face {
   position: absolute;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
 }
 
+/* Back face is default */
+.back_face {
+  transform: rotateY(0deg);
+}
 
+/* Front face is hidden until flipped */
+.front_face {
+  transform: rotateY(180deg);
+}
+
+/* Flip animation */
 .flip {
   transform: rotateY(180deg);
 }
 
+/* Matched cards look slightly dimmed */
+.matched {
+  opacity: 0.6;
+  cursor: default;
+}
 
-.front_face {
-  transform: rotateY(180deg);
+/* Themes */
+body.light {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.dark {
+  background: #1a1a1a;
+  color: #ffffff;
 }
